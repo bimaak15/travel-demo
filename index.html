@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=poppins@400;500;600;700&f[]=quicksand@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            orange: '#FF9472',
+                            pink: '#F2709C',
+                        },
+                        accent: {
+                            green: '#2ECC71',
+                            teal: '#1ABC9C',
+                        },
+                        dark: {
+                            900: '#010725',
+                            800: '#0a0f2c',
+                            700: '#141933',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="min-h-screen bg-white">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <a id="nav-logo-link" href="#" class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-orange to-accent-green flex items-center justify-center">
+                            <iconify-icon icon="lucide:palmtree" class="text-2xl text-white"></iconify-icon>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold text-white">Wisata</span>
+                            <span class="text-xl font-bold gradient-text">Nusantara</span>
+                            <p class="text-xs text-gray-400 -mt-1">Tour & Travel</p>
+                        </div>
+                    </a>
+                    
+                    <!-- Menu -->
+                    <div class="hidden lg:flex items-center gap-8">
+                        <a id="nav-home-link" href="#" class="text-white hover:text-primary-orange transition-colors font-medium">Home</a>
+                        <a id="nav-profil-link" href="#" class="text-gray-300 hover:text-primary-orange transition-colors font-medium flex items-center gap-1">
+                            Profil
+                            <iconify-icon icon="lucide:chevron-down" class="text-sm"></iconify-icon>
+                        </a>
+                        <a id="nav-paket-link" href="#paket" class="text-gray-300 hover:text-primary-orange transition-colors font-medium flex items-center gap-1">
+                            Paket Tour
+                            <iconify-icon icon="lucide:chevron-down" class="text-sm"></iconify-icon>
+                        </a>
+                        <a id="nav-galeri-link" href="#galeri" class="text-gray-300 hover:text-primary-orange transition-colors font-medium">Galeri</a>
+                        <a id="nav-blog-link" href="#blog" class="text-gray-300 hover:text-primary-orange transition-colors font-medium">Blog</a>
+                        <a id="nav-kontak-link" href="#kontak" class="text-gray-300 hover:text-primary-orange transition-colors font-medium">Kontak</a>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <a id="nav-cta-link" href="#" class="hidden lg:flex btn-gradient text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg hover:shadow-primary-orange/30 transition-all items-center gap-2">
+                        <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                        Hubungi Kami
+                    </a>
+                    
+                    <!-- Mobile Menu -->
+                    <button class="lg:hidden text-white text-2xl">
+                        <iconify-icon icon="lucide:menu"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1920&q=80" alt="Bali Temple" class="w-full h-full object-cover">
+                <div class="hero-gradient absolute inset-0"></div>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-32 right-20 w-20 h-20 bg-primary-orange/20 rounded-full blur-2xl float-animation"></div>
+            <div class="absolute bottom-40 left-20 w-32 h-32 bg-accent-green/20 rounded-full blur-3xl float-animation delay-200"></div>
+            
+            <!-- Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-32">
+                <div class="max-w-2xl">
+                    <div class="fade-in-up opacity-0">
+                        <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm mb-6">
+                            <iconify-icon icon="lucide:sparkles" class="text-primary-orange"></iconify-icon>
+                            Tour Organizer Terpercaya Sejak 1945
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 fade-in-up opacity-0 delay-100">
+                        Jelajahi Keindahan
+                        <span class="gradient-text">Nusantara</span>
+                        Bersama Kami
+                    </h1>
+                    
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed fade-in-up opacity-0 delay-200">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit, quaerat, doloremque assumenda sit nisi repudiandae porro eveniet totam, error rem nesciunt repellat quae quod voluptas at iure hic sunt amet.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 fade-in-up opacity-0 delay-300">
+                        <a id="hero-cta-link" href="#paket" class="btn-gradient text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl hover:shadow-primary-orange/30 transition-all flex items-center gap-2">
+                            <iconify-icon icon="lucide:briefcase"></iconify-icon>
+                            Pilih Paket Wisata
+                        </a>
+                        <a id="hero-video-link" href="#" class="bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all flex items-center gap-2 border border-white/20">
+                            <iconify-icon icon="lucide:play-circle" class="text-2xl"></iconify-icon>
+                            Tonton Video
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex gap-12 mt-12 fade-in-up opacity-0 delay-400">
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">500+</p>
+                            <p class="text-gray-400 text-sm">Paket Tour</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">10K+</p>
+                            <p class="text-gray-400 text-sm">Pelanggan Puas</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">50+</p>
+                            <p class="text-gray-400 text-sm">Destinasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wave Divider -->
+            <div class="wave-divider">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+                </svg>
+            </div>
+        </section>
+        
+        <!-- Featured Tours Section -->
+        <section id="paket" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <span class="inline-flex items-center gap-2 bg-primary-orange/10 text-primary-orange px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <iconify-icon icon="lucide:map-pin"></iconify-icon>
+                        Paket Wisata Populer
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark-900 mb-4">
+                        Destinasi <span class="gradient-text">Favorit</span> Kami
+                    </h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                        Temukan berbagai paket wisata menarik dengan harga terjangkau dan fasilitas VIP
+                    </p>
+                </div>
+                
+                <!-- Tour Cards Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group bg-white rounded-3xl overflow-hidden shadow-lg card-hover transition-all duration-300 border border-gray-100">
+                        <div class="relative overflow-hidden">
+                            <img src="" alt="ngawi" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 green-accent text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Best Seller
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-dark-900 px-3 py-1 rounded-full text-sm font-bold">
+                                3D2N
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-gray-500 text-sm mb-2">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary-orange"></iconify-icon>
+                                Jawa Timur
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-2 group-hover:text-primary-orange transition-colors">
+                                Paket Tour Ngawi Sunset
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                Nikmati keindahan matahari terbit di Gunung Nguwawi dengan paket lengkap termasuk hotel dan jeep.
+                            </p>
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <span class="text-gray-500 text-sm ml-2">(128 review)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm line-through">Rp 2.500.000</p>
+                                    <p class="text-2xl font-bold gradient-text">Rp 1.899.000</p>
+                                    <p class="text-gray-500 text-xs">per orang</p>
+                                </div>
+                                <a id="tour-bromo-link" href="#" class="btn-gradient text-white px-5 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                                    Pesan
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="group bg-white rounded-3xl overflow-hidden shadow-lg card-hover transition-all duration-300 border border-gray-100">
+                        <div class="relative overflow-hidden">
+                            <img src="" alt="jetis" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-primary-orange text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Promo
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-dark-900 px-3 py-1 rounded-full text-sm font-bold">
+                                4D3N
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-gray-500 text-sm mb-2">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary-orange"></iconify-icon>
+                                Planet Jetis
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-2 group-hover:text-primary-orange transition-colors">
+                                Paket Tour Jetis Halal Trip
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                Explore Jetis dengan wisata halal, mengunjungi smeas, njagir, dan pantai njagir.
+                            </p>
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <span class="text-gray-500 text-sm ml-2">(256 review)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm line-through">Rp 4.500.000</p>
+                                    <p class="text-2xl font-bold gradient-text">Rp 3.299.000</p>
+                                    <p class="text-gray-500 text-xs">per orang</p>
+                                </div>
+                                <a id="tour-bali-link" href="#" class="btn-gradient text-white px-5 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                                    Pesan
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="group bg-white rounded-3xl overflow-hidden shadow-lg card-hover transition-all duration-300 border border-gray-100">
+                        <div class="relative overflow-hidden">
+                            <img src="" alt="papua" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-accent-green text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Premium
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-dark-900 px-3 py-1 rounded-full text-sm font-bold">
+                                5D4N
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-gray-500 text-sm mb-2">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary-orange"></iconify-icon>
+                                Papua
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-2 group-hover:text-primary-orange transition-colors">
+                                Paket Tour Papua jesgejes
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia omnis officiis quibusdam, aperiam, velit molestias possimus dignissimos, maxime sequi rerum dolorem aut earum maiores facere nihil mollitia numquam. Id, tenetur.
+                            </p>
+                            <div class="flex items-center gap-1 mb-4">
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-yellow-400"></iconify-icon>
+                                <span class="text-gray-500 text-sm ml-2">(89 review)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm line-through">Rp 12.000.000</p>
+                                    <p class="text-2xl font-bold gradient-text">Rp 9.499.000</p>
+                                    <p class="text-gray-500 text-xs">per orang</p>
+                                </div>
+                                <a id="tour-rajaampat-link" href="#" class="btn-gradient text-white px-5 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                                    Pesan
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- View All Button -->
+                <div class="text-center mt-12">
+                    <a id="view-all-tours-link" href="#" class="inline-flex items-center gap-2 border-2 border-primary-orange text-primary-orange px-8 py-4 rounded-full font-semibold hover:bg-primary-orange hover:text-white transition-all">
+                        Lihat Semua Paket
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-gradient-to-br from-dark-900 to-dark-800 relative overflow-hidden">
+            <!-- Decorative Elements -->
+            <div class="absolute top-20 left-10 w-64 h-64 bg-primary-orange/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-80 h-80 bg-accent-green/10 rounded-full blur-3xl"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <iconify-icon icon="lucide:award"></iconify-icon>
+                        Mengapa Memilih Kami
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                        Keunggulan <span class="gradient-text">Wisata Nusantara</span>
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-primary-orange/50 transition-all group">
+                        <div class="w-16 h-16 btn-gradient rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:shield-check" class="text-3xl text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Terpercaya</h3>
+                        <p class="text-gray-400">Berpengalaman lebih dari 8 tahun melayani ribuan pelanggan dengan kepuasan tinggi</p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-primary-orange/50 transition-all group">
+                        <div class="w-16 h-16 green-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:wallet" class="text-3xl text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Harga Hemat</h3>
+                        <p class="text-gray-400">Dapatkan paket wisata dengan harga terbaik tanpa mengurangi kualitas layanan</p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-primary-orange/50 transition-all group">
+                        <div class="w-16 h-16 btn-gradient rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:headphones" class="text-3xl text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Support 24/7</h3>
+                        <p class="text-gray-400">Tim customer service kami siap membantu Anda kapan saja selama perjalanan</p>
+                    </div>
+                    
+                    <!-- Feature 4 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-primary-orange/50 transition-all group">
+                        <div class="w-16 h-16 green-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:car" class="text-3xl text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Transportasi VIP</h3>
+                        <p class="text-gray-400">Armada transportasi nyaman dan terawat untuk kenyamanan perjalanan Anda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section id="galeri" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="inline-flex items-center gap-2 bg-primary-orange/10 text-primary-orange px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <iconify-icon icon="lucide:camera"></iconify-icon>
+                        Galeri Foto
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark-900 mb-4">
+                        Momen <span class="gradient-text">Indah</span> Perjalanan
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="col-span-2 row-span-2">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80" alt="Gallery" class="w-full h-full object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=400&q=80" alt="Gallery" class="w-full h-48 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1501179691627-eeaa65ea017c?w=400&q=80" alt="Gallery" class="w-full h-48 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Gallery" class="w-full h-48 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1559628233-100c798642d4?w=400&q=80" alt="Gallery" class="w-full h-48 object-cover rounded-2xl hover:opacity-90 transition-opacity cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="inline-flex items-center gap-2 bg-accent-green/10 text-accent-green px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <iconify-icon icon="lucide:message-circle"></iconify-icon>
+                        Testimoni Pelanggan
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark-900 mb-4">
+                        Apa Kata <span class="gradient-text">Mereka</span>
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex items-center gap-1 mb-4">
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, magnam! Liburan ke Bromo bersama keluarga sangat menyenangkan. Semua fasilitas lengkap dan sesuai ekspektasi. Terima kasih Wisata Nusantara!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary-orange to-primary-pink flex items-center justify-center text-white font-bold text-xl">
+                                A
+                            </div>
+                            <div>
+                                <p class="font-bold text-dark-900">Anisa Rahma</p>
+                                <p class="text-gray-500 text-sm">Jakarta • Tour Ngawi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex items-center gap-1 mb-4">
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, magnam! Liburan ke Bali bersama keluarga sangat menyenangkan. Semua fasilitas lengkap dan sesuai ekspektasi. Terima kasih Wisata Nusantara!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-accent-green to-accent-teal flex items-center justify-center text-white font-bold text-xl">
+                                B
+                            </div>
+                            <div>
+                                <p class="font-bold text-dark-900">Budi Santoso</p>
+                                <p class="text-gray-500 text-sm">Surabaya • Tour Jetis</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex items-center gap-1 mb-4">
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, magnam! Liburan ke Papua bersama keluarga sangat menyenangkan. Semua fasilitas lengkap dan sesuai ekspektasi. Terima kasih Wisata Nusantara!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary-orange to-primary-pink flex items-center justify-center text-white font-bold text-xl">
+                                C
+                            </div>
+                            <div>
+                                <p class="font-bold text-dark-900">Cindy Wijaya</p>
+                                <p class="text-gray-500 text-sm">Bandung • Tour Papua</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Blog Section -->
+        <section id="blog" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="inline-flex items-center gap-2 bg-primary-orange/10 text-primary-orange px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <iconify-icon icon="lucide:newspaper"></iconify-icon>
+                        Blog & Artikel
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark-900 mb-4">
+                        Tips & <span class="gradient-text">Informasi</span> Wisata
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Blog Card 1 -->
+                    <a id="blog-1-link" href="#" class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Blog" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:calendar"></iconify-icon>
+                                    15 Januari 2025
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:clock"></iconify-icon>
+                                    5 min read
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-3 group-hover:text-primary-orange transition-colors">
+                                10 Tips Liburan Hemat ke Bali untuk Pemula
+                            </h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">
+                                Bali tidak harus mahal! Simak tips liburan hemat namun tetap menyenangkan untuk kamu yang baru pertama kali ke Bali.
+                            </p>
+                        </div>
+                    </a>
+                    
+                    <!-- Blog Card 2 -->
+                    <a id="blog-2-link" href="#" class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80" alt="Blog" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:calendar"></iconify-icon>
+                                    10 Januari 2025
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:clock"></iconify-icon>
+                                    7 min read
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-3 group-hover:text-primary-orange transition-colors">
+                                Panduan Lengkap Wisata Halal di Indonesia
+                            </h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">
+                                Indonesia memiliki banyak destinasi wisata halal yang ramah keluarga. Berikut panduan lengkapnya.
+                            </p>
+                        </div>
+                    </a>
+                    
+                    <!-- Blog Card 3 -->
+                    <a id="blog-3-link" href="#" class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Blog" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:calendar"></iconify-icon>
+                                    5 Januari 2025
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <iconify-icon icon="lucide:clock"></iconify-icon>
+                                    4 min read
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark-900 mb-3 group-hover:text-primary-orange transition-colors">
+                                Destinasi Pantai Tersembunyi di Jawa Timur
+                            </h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">
+                                Selain Bromo, Jawa Timur memiliki pantai-pantai indah yang masih tersembunyi dan belum banyak dikunjungi.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="kontak" class="py-20 bg-gradient-to-br from-dark-900 to-dark-800 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                <div class="absolute top-10 left-10 w-40 h-40 bg-primary-orange rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 right-10 w-60 h-60 bg-accent-green rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div>
+                        <span class="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-4">
+                            <iconify-icon icon="lucide:mail"></iconify-icon>
+                            Hubungi Kami
+                        </span>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+                            Siap Merencanakan <span class="gradient-text">Liburan</span> Anda?
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-8">
+                            Tim kami siap membantu merencanakan perjalanan impian Anda. Hubungi kami sekarang untuk konsultasi gratis!
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 btn-gradient rounded-xl flex items-center justify-center">
+                                    <iconify-icon icon="lucide:phone" class="text-2xl text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Telepon / WhatsApp</p>
+                                    <p class="text-white text-lg font-semibold">+62 812-3456-7890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 green-accent rounded-xl flex items-center justify-center">
+                                    <iconify-icon icon="lucide:mail" class="text-2xl text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Email</p>
+                                    <p class="text-white text-lg font-semibold">info@wisatanusantara.id</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 btn-gradient rounded-xl flex items-center justify-center">
+                                    <iconify-icon icon="lucide:map-pin" class="text-2xl text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Alamat</p>
+                                    <p class="text-white text-lg font-semibold">Jl. Wisata Indah No. 123, Surabaya</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="flex gap-4 mt-8">
+                            <a id="social-ig-link" href="#" class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:instagram" class="text-2xl text-white"></iconify-icon>
+                            </a>
+                            <a id="social-fb-link" href="#" class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:facebook" class="text-2xl text-white"></iconify-icon>
+                            </a>
+                            <a id="social-yt-link" href="#" class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:youtube" class="text-2xl text-white"></iconify-icon>
+                            </a>
+                            <a id="social-tiktok-link" href="#" class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="ic:baseline-tiktok" class="text-2xl text-white"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                        <h3 class="text-2xl font-bold text-white mb-6">Kirim Pesan</h3>
+                        <form class="space-y-5">
+                            <div>
+                                <label class="text-gray-400 text-sm mb-2 block">Nama Lengkap</label>
+                                <input type="text" placeholder="Masukkan nama Anda" class="w-full bg-white/10 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary-orange transition-colors">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-gray-400 text-sm mb-2 block">Email</label>
+                                    <input type="email" placeholder="email@example.com" class="w-full bg-white/10 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary-orange transition-colors">
+                                </div>
+                                <div>
+                                    <label class="text-gray-400 text-sm mb-2 block">No. Telepon</label>
+                                    <input type="tel" placeholder="+62 812-xxxx-xxxx" class="w-full bg-white/10 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary-orange transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-gray-400 text-sm mb-2 block">Destinasi yang Diminati</label>
+                                <select class="w-full bg-white/10 border border-white/20 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-primary-orange transition-colors">
+                                    <option value="" class="text-dark-900">Pilih destinasi</option>
+                                    <option value="bromo" class="text-dark-900">Bromo</option>
+                                    <option value="bali" class="text-dark-900">Bali</option>
+                                    <option value="raja-ampat" class="text-dark-900">Raja Ampat</option>
+                                    <option value="other" class="text-dark-900">Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-gray-400 text-sm mb-2 block">Pesan</label>
+                                <textarea rows="4" placeholder="Tulis pesan atau pertanyaan Anda..." class="w-full bg-white/10 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary-orange transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-gradient text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-primary-orange/30 transition-all flex items-center justify-center gap-2">
+                                <iconify-icon icon="lucide:send"></iconify-icon>
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="bg-dark-900 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 py-16">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                    <!-- Brand -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-orange to-accent-green flex items-center justify-center">
+                                <iconify-icon icon="lucide:palmtree" class="text-2xl text-white"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="text-xl font-bold text-white">Wisata</span>
+                                <span class="text-xl font-bold gradient-text">Nusantara</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mb-6">
+                            Tour & Travel terpercaya di Indonesia. Menyediakan paket wisata berkualitas dengan harga terjangkau.
+                        </p>
+                        <div class="flex gap-3">
+                            <a id="footer-ig-link" href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:instagram" class="text-xl text-white"></iconify-icon>
+                            </a>
+                            <a id="footer-fb-link" href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:facebook" class="text-xl text-white"></iconify-icon>
+                            </a>
+                            <a id="footer-yt-link" href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-orange transition-colors">
+                                <iconify-icon icon="mdi:youtube" class="text-xl text-white"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a id="footer-home-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Home</a></li>
+                            <li><a id="footer-about-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Tentang Kami</a></li>
+                            <li><a id="footer-paket-link" href="#paket" class="text-gray-400 hover:text-primary-orange transition-colors">Paket Tour</a></li>
+                            <li><a id="footer-galeri-link" href="#galeri" class="text-gray-400 hover:text-primary-orange transition-colors">Galeri</a></li>
+                            <li><a id="footer-blog-link" href="#blog" class="text-gray-400 hover:text-primary-orange transition-colors">Blog</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Destinations -->
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6">Destinasi Populer</h4>
+                        <ul class="space-y-3">
+                            <li><a id="footer-bromo-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Gunung Bromo</a></li>
+                            <li><a id="footer-bali-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Bali</a></li>
+                            <li><a id="footer-raja-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Raja Ampat</a></li>
+                            <li><a id="footer-jogja-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Yogyakarta</a></li>
+                            <li><a id="footer-labuan-link" href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Labuan Bajo</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Contact -->
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6">Kontak</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary-orange text-xl mt-1"></iconify-icon>
+                                <span class="text-gray-400">Jl. Wisata Indah No. 123, Surabaya 60111</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:phone" class="text-primary-orange text-xl"></iconify-icon>
+                                <span class="text-gray-400">+62 812-3456-7890</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:mail" class="text-primary-orange text-xl"></iconify-icon>
+                                <span class="text-gray-400">info@wisatanusantara.id</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Bottom -->
+                <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-500 text-sm">
+                        © 2025 Wisata Nusantara. All rights reserved.
+                    </p>
+                    <div class="flex gap-6">
+                        <a id="footer-privacy-link" href="#" class="text-gray-500 hover:text-primary-orange text-sm transition-colors">Privacy Policy</a>
+                        <a id="footer-terms-link" href="#" class="text-gray-500 hover:text-primary-orange text-sm transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+```
+
+Please reference this design and implement it into our codebase; Try to understand the structure, which part of our codebase is relevant and implement
